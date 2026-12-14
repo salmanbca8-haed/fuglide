@@ -3,8 +3,8 @@
  */
 
 const formMessage = document.getElementById('formMessage');
-const EMAIL_RECIPIENT = 'salmanbca8@gmail.com';
-const WHATSAPP_NUMBER = '9629255773';
+const EMAIL_RECIPIENT = 'fuglide@gmail.com';
+const WHATSAPP_NUMBER = '7550065583';
 
 function showMessage(message, isError = false) {
   if (!formMessage) return;
