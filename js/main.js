@@ -177,6 +177,7 @@ function init3DCardTilt() {
    ========================================================================== */
 function initScrollAnimations() {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobile = window.matchMedia('(max-width: 640px)').matches;
   const revealElements = document.querySelectorAll('.reveal');
 
   if (prefersReduced) {
@@ -193,12 +194,12 @@ function initScrollAnimations() {
         element,
         {
           opacity: 0,
-          x: 35,
+          [isMobile ? 'y' : 'x']: isMobile ? 20 : 35,
           transformPerspective: 800,
         },
         {
           opacity: 1,
-          x: 0,
+          [isMobile ? 'y' : 'x']: 0,
           duration: 0.95,
           ease: 'power3.out',
           scrollTrigger: {
