@@ -37,7 +37,7 @@ body.blog-page::before {
   pointer-events: none;
 }
 
-body.blog-page > *:not(.site-header):not(.whatsapp-float) {
+body.blog-page > *:not(.site-header):not(.whatsapp-float):not(.back-to-top) {
   position: relative;
   z-index: 1;
 }
