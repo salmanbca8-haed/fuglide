@@ -248,6 +248,7 @@ attachFormHandler(
   [
     { id: 'name', label: 'Name', required: true },
     { id: 'email', label: 'Email', required: true, type: 'email' },
+    { id: 'phone', label: 'Phone', required: true, type: 'phone' },
     { id: 'subject', label: 'Subject', required: true },
     { id: 'message', label: 'Message', required: true },
   ],
