@@ -5,6 +5,7 @@
 const formMessage = document.getElementById('formMessage');
 const EMAIL_RECIPIENT = 'fuglide@gmail.com';
 const WHATSAPP_NUMBER = '7550065583';
+const ROBOTICS_WHATSAPP_NUMBER = '+917550038588';
 
 function showMessage(message, isError = false) {
   if (!formMessage) return;
@@ -61,6 +62,12 @@ function createWhatsAppUrl(phone, text) {
   return `https://wa.me/${cleaned}?text=${encodeURIComponent(text)}`;
 }
 
+function getWhatsAppNumberForService(service) {
+  return service === 'robotics' || service === 'robot_rental'
+    ? ROBOTICS_WHATSAPP_NUMBER
+    : WHATSAPP_NUMBER;
+}
+
 function buildNotificationText(title, fields, values) {
   const submittedAt = new Date().toLocaleString();
   const content = fields
@@ -85,9 +92,9 @@ function setLoading(button, isLoading) {
   }
 }
 
-function dispatchNotifications(title, fields, values) {
+function dispatchNotifications(title, fields, values, whatsappNumber = WHATSAPP_NUMBER) {
   const text = buildNotificationText(title, fields, values);
-  const whatsappUrl = createWhatsAppUrl(WHATSAPP_NUMBER, text);
+  const whatsappUrl = createWhatsAppUrl(whatsappNumber, text);
   const mailtoUrl = createMailToUrl(`${title} Submission`, text);
 
   openExternalUrl(whatsappUrl);
@@ -196,7 +203,11 @@ function attachFormHandler(formId, collectionName, fields, title) {
     const notificationValues = { ...values };
 
     try {
-      dispatchNotifications(title, notificationFields, notificationValues);
+      const service = formId === 'contactForm'
+        ? new URLSearchParams(window.location.search).get('service')
+        : null;
+      const whatsappNumber = getWhatsAppNumberForService(service);
+      dispatchNotifications(title, notificationFields, notificationValues, whatsappNumber);
       const submittedAt = new Date().toISOString();
       saveDocument(collectionName, { ...values, createdAt: submittedAt, submittedAt }).catch((error) => {
         console.error('Save failed:', error);
